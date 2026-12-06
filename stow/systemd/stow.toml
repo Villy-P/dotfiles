@@ -1,0 +1,2 @@
+[[targets]]
+homelab = "~/.config/systemd/user"

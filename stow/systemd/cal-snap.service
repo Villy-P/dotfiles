@@ -1,0 +1,12 @@
+[Unit]
+Description=cal-snap server
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/dotfiles/services/precisionlab/cal-snap-server
+ExecStart=/usr/bin/uv run --env-file ../../.env uvicorn app:app --host 0.0.0.0 --port 9473
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
