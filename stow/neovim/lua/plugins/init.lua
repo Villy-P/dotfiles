@@ -17,7 +17,7 @@ return {
 				"bash",
 				"python",
 				"zsh",
-                "rust"
+				"rust",
 			}
 
 			require("nvim-treesitter").install(parsers)
@@ -179,7 +179,7 @@ return {
 						tex = { "latexindent" },
 						markdown = { "prettierd" },
 						yaml = { "prettierd" },
-                        rust = { "rustfmt" },
+						rust = { "rustfmt" },
 					},
 					formatters = {
 						prettierd = {
@@ -245,20 +245,14 @@ return {
 	},
 
 	{
-		"folke/tokyonight.nvim",
+		"Senal-D-A-Gunaratna/matugen.nvim",
 		lazy = false,
 		priority = 1000,
-		config = function()
-			require("tokyonight").setup({
-				style = "night",
-				transparent = true,
-				styles = {
-					sidebars = "transparent",
-					floats = "transparent",
-				},
-			})
-			vim.cmd.colorscheme("tokyonight")
-		end,
+		opts = {
+			load_theme = true,
+
+			palette_path = "~/.config/matugen/themes/nvim-colors.json",
+		},
 	},
 
 	{
@@ -464,8 +458,8 @@ return {
 		---@module 'render-markdown'
 		---@type render.md.UserConfig
 		opts = {
-            bullet = { icons = { "•", "◦" } },
-        },
+			bullet = { icons = { "•", "◦" } },
+		},
 	},
 
 	{
@@ -492,7 +486,7 @@ return {
 	},
 
 	{
-		"saecki/crates.nvim", 
+		"saecki/crates.nvim",
 		event = "BufRead Cargo.toml",
 		opts = {},
 	},
