@@ -87,3 +87,4 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 -- AI Script to send screenshot to homelab for events
 hl.bind(mainMod .. " + CTRL + SHIFT + E", hl.dsp.exec_cmd("~/dotfiles/scripts/cal-snap.sh"))
+hl.bind(mainMod .. " + CTRL + SHIFT + T", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | tesseract stdin stdout -l eng | wl-copy"))
