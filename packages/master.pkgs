@@ -93,9 +93,10 @@
 [--h] ufw             uncomplicated firewall frontend for iptables/nftables
 [--h] fail2ban        bans IPs with repeated failed logins (ssh brute force, etc)
 [--h] nethogs         per-process network bandwidth monitor
-[a--] iperf3          measure network bandwidth between two hosts
+[a-h] iperf3          measure network bandwidth between two hosts
 [a--] iw              tool for configuring wireless devices
-[a--] nmap            network exploration and security auditing tool
+[a-h] nmap            network exploration and security auditing tool
+[--h] ethtool         tool for reading ethernet data
 
 ## windows_desktop ----------------------------------------------------------------------------------------------
 [-w-] autohotkey  Keybind manager for Windows
@@ -150,7 +151,7 @@
 
 ## productivity -------------------------------------------------------------------------------------------------
 [a--] tiled         map editor for 2D games
-[a--] openai-codex  AI code generation tool
+[a-h] openai-codex  AI code generation tool
 
 ## development --------------------------------------------------------------------------------------------------
 [aw-] ninja            build system
@@ -189,6 +190,8 @@
 [a--] glew                   OpenGL Extension Wrangler Library
 [--h] python-beautifulsoup4  Python library for web scraping
 [--h] python-cloudscraper    Python library for web scraping
+[--h] tesseract              Python library for image OCR
+[--h] tesseract-data-eng     Python library for image OCR
 
 ## language_servers ---------------------------------------------------------------------------------------------
 [a-h] svelte-language-server       Language server for Svelte

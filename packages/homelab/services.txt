@@ -1,12 +1,14 @@
 containerd.service
 cronie.service
 dbus-broker.service
+dirmngr@etc-pacman.d-gnupg.service
 docker.service
 earlyoom.service
 fail2ban.service
 getty@tty1.service
 grub-btrfsd.service
 NetworkManager.service
+polkit.service
 prometheus-node-exporter.service
 smartd.service
 sshd.service
