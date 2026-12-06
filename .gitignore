@@ -33,3 +33,6 @@ manga/
 node_modules/
 .svelte-kit/
 core-config/
+
+__pycache__/
+received/

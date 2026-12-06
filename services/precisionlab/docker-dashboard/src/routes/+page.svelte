@@ -3,6 +3,7 @@
 	import { WEBSITE_LIST } from '#lib/websites.ts';
 	import { ScrollText } from '@lucide/svelte';
 	import { Card, Image, Link, Progress, Text, tooltip } from '@valerius_petrini/corekit-ui';
+	import WeatherCard from '../components/WeatherCard.svelte';
 
 	function getHeaderGreeting() {
 		const now = new Date();
@@ -20,6 +21,7 @@
 
 <div class="flex flex-col gap-4 p-3">
 	<Text tag="h1">{getHeaderGreeting()}, Valerius</Text>
+	<WeatherCard />
 	<div class="flex flex-wrap gap-4">
 		{#each SERVICE_LIST as service}
 			{@const status = getServiceStatus(service)}

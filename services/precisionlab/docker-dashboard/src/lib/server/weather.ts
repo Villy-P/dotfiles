@@ -14,10 +14,26 @@ const params = {
 		'sunset',
 		'precipitation_sum',
 		'precipitation_hours',
-		'precipitation_probability_max'
+		'precipitation_probability_max',
+		'weather_code',
+		'apparent_temperature_max',
+		'apparent_temperature_min'
 	],
-	hourly: ['temperature_2m', 'precipitation_probability', 'precipitation'],
-	current: ['temperature_2m', 'apparent_temperature', 'precipitation'],
+	hourly: [
+		'temperature_2m',
+		'precipitation_probability',
+		'precipitation',
+		'apparent_temperature',
+		'rain',
+		'showers'
+	],
+	current: [
+		'temperature_2m',
+		'apparent_temperature',
+		'precipitation',
+		'weather_code',
+		'wind_speed_10m'
+	],
 	timezone: 'America/Chicago',
 	wind_speed_unit: 'mph',
 	temperature_unit: 'fahrenheit',
@@ -52,7 +68,9 @@ export const getWeatherData = async () => {
 			time: new Date((Number(current.time()) + utcOffsetSeconds) * 1000),
 			temperature_2m: current.variables(0)!.value(),
 			apparent_temperature: current.variables(1)!.value(),
-			precipitation: current.variables(2)!.value()
+			precipitation: current.variables(2)!.value(),
+			weather_code: current.variables(3)!.value(),
+			wind_speed_10m: current.variables(4)!.value()
 		},
 		hourly: {
 			time: Array.from(
@@ -62,7 +80,10 @@ export const getWeatherData = async () => {
 			),
 			temperature_2m: hourly.variables(0)!.valuesArray(),
 			precipitation_probability: hourly.variables(1)!.valuesArray(),
-			precipitation: hourly.variables(2)!.valuesArray()
+			precipitation: hourly.variables(2)!.valuesArray(),
+			apparent_temperature: hourly.variables(3)!.valuesArray(),
+			rain: hourly.variables(4)!.valuesArray(),
+			showers: hourly.variables(5)!.valuesArray()
 		},
 		daily: {
 			time: Array.from(
@@ -79,7 +100,10 @@ export const getWeatherData = async () => {
 			),
 			precipitation_sum: daily.variables(4)!.valuesArray(),
 			precipitation_hours: daily.variables(5)!.valuesArray(),
-			precipitation_probability_max: daily.variables(6)!.valuesArray()
+			precipitation_probability_max: daily.variables(6)!.valuesArray(),
+			weather_code: daily.variables(7)!.valuesArray(),
+			apparent_temperature_max: daily.variables(8)!.valuesArray(),
+			apparent_temperature_min: daily.variables(9)!.valuesArray()
 		}
 	};
 

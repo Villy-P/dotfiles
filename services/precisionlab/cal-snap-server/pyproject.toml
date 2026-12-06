@@ -1,0 +1,14 @@
+[project]
+name = "cal-snap-server"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "caldav>=3.7.0",
+    "fastapi>=0.165.2",
+    "icalendar>=7.3.2",
+    "pillow>=13.0.0",
+    "pytesseract>=0.3.13",
+    "python-multipart>=0.0.34",
+    "requests>=2.34.2",
+    "uvicorn>=0.55.0",
+]

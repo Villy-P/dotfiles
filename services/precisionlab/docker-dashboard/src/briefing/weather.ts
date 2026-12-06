@@ -1,80 +1,97 @@
-import { EmbedBuilder } from 'discord.js';
-import { formatHour } from './util';
 import { getWeatherData } from '#lib/server/weather.ts';
+import {
+	getWeatherOutlook,
+	hasPrecipitationRisk,
+	HOUR_MS,
+	JACKET_THRESHOLD
+} from '#lib/weather.ts';
+import { EmbedBuilder } from 'discord.js';
+import { formatHour } from './util.ts';
 
-const RAIN_WARN_CUTOFF = 30;
-const DAY_START_HOUR = 6;
-const DAY_END_HOUR = 23;
+type ForecastHours = ReturnType<typeof getWeatherOutlook>['hours'];
 
 interface RainPeriod {
 	start: number;
 	end: number;
-	max_probability: number;
-	total_inches: number;
+	hours: ForecastHours;
 }
 
-export function getRainPeriods(weather: any) {
+function getRainPeriods(hours: ForecastHours) {
 	const periods: RainPeriod[] = [];
 
-	for (let i = DAY_START_HOUR; i < DAY_END_HOUR + 1; i++) {
-		const precipitation_prob = weather.hourly.precipitation_probability[i];
-		const precipitation = weather.hourly.precipitation[i];
-		if (precipitation_prob >= RAIN_WARN_CUTOFF) {
-			if (periods.length == 0 || (periods.at(-1)?.end || 0) < i - 1) {
-				periods.push({ start: i, end: i, max_probability: precipitation_prob, total_inches: 0 });
-			}
+	for (const hour of hours) {
+		if (!hasPrecipitationRisk(hour)) continue;
 
-			const last = periods.at(-1)!;
-
-			last.end = i;
-			last.max_probability = Math.max(last.max_probability, precipitation_prob);
-			last.total_inches += precipitation;
+		// Open-Meteo reports precipitation for the hour ending at this timestamp.
+		const start = hour.end - HOUR_MS;
+		const last = periods.at(-1);
+		if (last?.end === start) {
+			last.end = hour.end;
+			last.hours.push(hour);
+		} else {
+			periods.push({ start, end: hour.end, hours: [hour] });
 		}
 	}
 
 	return periods;
 }
 
-export function printPeriod(period: RainPeriod) {
-	return formatHour(period.start) + ' to ' + formatHour(period.end);
+function formatDailyTemperature(value: number | undefined, feelsLike: number | undefined) {
+	const temperature =
+		value != null && Number.isFinite(value) ? `${Math.round(value)}°F` : 'Unavailable';
+	if (feelsLike == null || !Number.isFinite(feelsLike)) return temperature;
+	return `${temperature} (AT ${Number(feelsLike.toFixed(1))}°F)`;
 }
 
-export function groupRainPeriods(items: RainPeriod[]) {
-	if (items.length === 0) return '';
-	if (items.length === 1) return printPeriod(items[0]);
-	if (items.length === 2) return `${printPeriod(items[0])} and ${printPeriod(items[1])}`;
+function formatRain(hours: ForecastHours) {
+	if (!hours.length || hours.some(({ rain }) => rain == null)) return undefined;
+	const inches = hours.reduce((total, { rain }) => total + (rain ?? 0), 0);
+	if (inches <= 0) return undefined;
+	return inches < 0.01 ? '<0.01 in' : `${inches.toFixed(2)} in`;
+}
 
-	const allButLast = items
-		.slice(0, -1)
-		.map((e) => printPeriod(e))
-		.join(', ');
-	const last = printPeriod(items[items.length - 1]);
-	return `${allButLast}, and ${last}`;
+function formatRainPeriod({ start, end, hours }: RainPeriod) {
+	const startLabel = formatHour(new Date(start).getUTCHours());
+	const endHour = new Date(end).getUTCHours();
+	const endLabel = endHour === 0 ? 'midnight' : formatHour(endHour);
+	const peak = Math.round(Math.max(...hours.map(({ chance }) => chance ?? 0)));
+	const rain = formatRain(hours);
+	return [`${startLabel}–${endLabel}`, peak > 0 && `up to ${peak}% chance`, rain && `${rain} rain`]
+		.filter(Boolean)
+		.join(' · ');
 }
 
 export async function getWeatherEmbed() {
 	const weather = await getWeatherData();
-	const high = Math.round(weather.daily.temperature_2m_max?.[0] ?? 0);
-	const low = Math.round(weather.daily.temperature_2m_min?.[0] ?? 0);
-	const rainPeriods = getRainPeriods(weather);
+	// Weather timestamps are shifted to Austin wall-clock time before reaching the briefing.
+	const through = new Date(weather.current.time).setUTCHours(24, 0, 0, 0);
+	const { hours, umbrella } = getWeatherOutlook(weather, through);
+	const feelsHigh = weather.daily.apparent_temperature_max?.[0];
+	const feelsLow = weather.daily.apparent_temperature_min?.[0];
+	const high = formatDailyTemperature(weather.daily.temperature_2m_max?.[0], feelsHigh);
+	const low = formatDailyTemperature(weather.daily.temperature_2m_min?.[0], feelsLow);
+	const lines = [`**High** ${high} – **Low** ${low}`];
 
-	const weatherEmbed = new EmbedBuilder()
-		.setTitle('🌤 Weather')
-		.setDescription(
-			[
-				rainPeriods.length > 0
-					? `☂️ Bring an umbrella, rain from ${groupRainPeriods(rainPeriods)}\n`
-					: `☀️ No umbrella needed`,
-				`**High** ${high}°F · **Low** ${low}°F`,
-				...rainPeriods.map(
-					(e) =>
-						`🌧 Rain from ${printPeriod(e)} · ${e.max_probability}% chance · ~${e.total_inches}in`
-				)
-			]
-				.filter(Boolean)
-				.join('\n')
-		)
-		.setColor(rainPeriods.length > 0 !== null ? 0xf5a623 : 0x5865f2);
+	if (feelsLow != null && Number.isFinite(feelsLow) && feelsLow < JACKET_THRESHOLD) {
+		lines.push('🧥 **Bring a jacket**');
+	}
 
-    return weatherEmbed;
+	if (umbrella) {
+		lines.push('☂️ **Bring an umbrella**');
+		const rain = formatRain(hours);
+		if (rain) lines.push(`**Rain through midnight** ${rain}`);
+		const rainPeriods = getRainPeriods(hours);
+		if (rainPeriods.length) {
+			lines.push(
+				'',
+				'**Precipitation windows (Austin time)**',
+				...rainPeriods.map(formatRainPeriod)
+			);
+		}
+	}
+
+	return new EmbedBuilder()
+		.setTitle('🌤 Austin Weather')
+		.setDescription(lines.join('\n'))
+		.setColor(umbrella ? 0xf5a623 : 0x5865f2);
 }
