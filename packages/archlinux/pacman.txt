@@ -21,11 +21,13 @@ clang
 cliphist
 cmake
 cpufetch
+cups
 directx-shader-compiler
 doxygen
 edk2-aarch64
 efibootmgr
 eslint
+evtest
 exfatprogs
 eza
 fastfetch
@@ -71,6 +73,7 @@ mkinitcpio
 moonlight-qt
 mpd-mpris
 mpv-mpris
+mtr
 neovim
 networkmanager
 ninja
@@ -78,6 +81,7 @@ nix
 nmap
 noto-fonts-cjk
 noto-fonts-emoji
+nss-mdns
 obs-studio
 onefetch
 openai-codex
@@ -115,6 +119,8 @@ swappy
 tailscale
 tailwindcss-language-server
 taplo-cli
+tesseract
+tesseract-data-eng
 texlive-basic
 texlive-bin
 texlive-binextra
@@ -123,6 +129,7 @@ texlive-latexextra
 texlive-xetex
 tiled
 tmux
+torbrowser-launcher
 tree-sitter-cli
 ttf-cascadia-code-nerd
 ttf-jetbrains-mono-nerd
@@ -138,6 +145,7 @@ wtype
 xdg-desktop-portal-hyprland
 xdotool
 yazi
+yt-dlp
 zathura
 zathura-pdf-poppler
 zoxide
