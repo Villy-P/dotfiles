@@ -1,5 +1,6 @@
 ani-cli
 khinsider-git
+kodi-standalone-service
 luffy-bin
 megatools
 prettierd
@@ -7,3 +8,4 @@ pup
 python-cloudscraper
 steamdepotdownloader-bin
 yay
+yay-debug

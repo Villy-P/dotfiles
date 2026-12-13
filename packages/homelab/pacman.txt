@@ -1,4 +1,5 @@
 7zip
+alsa-utils
 aria2
 base
 base-devel
@@ -29,9 +30,12 @@ imagemagick
 inetutils
 inotify-tools
 iotop
-iperf3
 jq
+kodi
+kodi-addon-inputstream-adaptive
 less
+libinput
+libva-utils
 linux
 linux-firmware
 lsof
@@ -42,9 +46,8 @@ mkinitcpio
 neovim
 nethogs
 networkmanager
-nmap
+nfs-utils
 onefetch
-openai-codex
 openssh
 pacman-contrib
 pkgfile
@@ -62,6 +65,7 @@ rustup
 shfmt
 smartmontools
 snapper
+sof-firmware
 starship
 stylua
 sudo
@@ -70,8 +74,6 @@ sysstat
 tailscale
 tailwindcss-language-server
 taplo-cli
-tesseract
-tesseract-data-eng
 tlp
 tmux
 tree-sitter-cli
@@ -79,6 +81,7 @@ typescript-language-server
 ufw
 uv
 wget
+wpa_supplicant
 yaml-language-server
 yamllint
 yazi
