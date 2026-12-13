@@ -1,0 +1,25 @@
+services:
+  gtnh:
+    image: itzg/minecraft-server:java25
+    container_name: gtnh
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "GTNH"
+      GTNH_PACK_VERSION: "2.9.2"
+      MEMORY: "8G"
+      ENABLE_ROLLING_LOGS: "true"
+      OPS: "Villy987"
+      ONLINE_MODE: "TRUE"
+      VIEW_DISTANCE: "8"
+      DIFFICULTY: "peaceful"
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+    volumes:
+      - ./data:/data
