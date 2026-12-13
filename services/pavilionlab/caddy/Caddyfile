@@ -141,3 +141,7 @@ pavilionlab.tailc8658b.ts.net:8473 {
     import ts_tls
     reverse_proxy precisionlab:9473
 }
+pavilionlab.tailc8658b.ts.net:8474 {
+    import ts_tls
+    reverse_proxy elitebooklab:8080
+}
