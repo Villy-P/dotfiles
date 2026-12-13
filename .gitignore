@@ -36,3 +36,11 @@ core-config/
 
 __pycache__/
 received/
+
+!services/**/gtnh/data/
+services/**/gtnh/data/*
+!services/**/gtnh/data/config/
+services/**/gtnh/data/config/*
+!services/**/gtnh/data/config/veinminer/
+services/**/gtnh/data/config/veinminer/*
+!services/**/gtnh/data/config/veinminer/general.cfg
