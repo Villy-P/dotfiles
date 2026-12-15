@@ -1,8 +1,10 @@
+bluetooth.service
 containerd.service
 dbus-broker.service
 docker.service
 kodi-gbm.service
 NetworkManager.service
+nuxbt-webapp.service
 polkit.service
 prometheus-node-exporter.service
 systemd-journald.service

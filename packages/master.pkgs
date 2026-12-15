@@ -234,6 +234,7 @@
 [-w-] r2modman                   mod manager for various games
 [-w-] sudachi                    nintendo switch emulator
 [--h] steamdepotdownloader-bin   steam downloader for soundtracks to Navidrome
+[--h] nuxbt                      nintendo switch controller emulatior
 
 ## fonts --------------------------------------------------------------------------------------------------------
 [aw-] ttf-cascadia-code-nerd         Cascadia Code, patched with Nerd Font icons
@@ -252,8 +253,8 @@
 [a--] grimblast-git  screenshot utility for Wayland with additional features
 
 ## bluetooth ----------------------------------------------------------------------------------------------------
-[a--] bluez        Bluetooth protocol stack
-[a--] bluez-utils  Bluetooth utilities
+[a-h] bluez        Bluetooth protocol stack
+[a-h] bluez-utils  Bluetooth utilities
 
 ## usb ----------------------------------------------------------------------------------------------------------
 [a--] udiskie     automatically mount and unmount removable media

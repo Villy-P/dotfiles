@@ -5,6 +5,8 @@ base
 base-devel
 bash-language-server
 bat
+bluez
+bluez-utils
 btop
 btrfs-progs
 clamav
@@ -81,7 +83,6 @@ typescript-language-server
 ufw
 uv
 wget
-wpa_supplicant
 yaml-language-server
 yamllint
 yazi
