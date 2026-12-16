@@ -1,0 +1,14 @@
+[Unit]
+Description=Switch browser controller
+Wants=tailscaled.service switch-test-http.service
+After=tailscaled.service
+
+[Service]
+Type=exec
+DynamicUser=yes
+ExecStart=/usr/bin/python -B /opt/switch-remote/browser_bridge.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

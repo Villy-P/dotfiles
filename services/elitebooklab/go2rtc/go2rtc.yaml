@@ -1,0 +1,21 @@
+api:
+  listen: ":1984"
+webrtc:
+  listen: ":8555/udp"
+  candidates:
+    - 100.72.60.102:8555
+  filters:
+    networks: [udp4]
+streams:
+  switch: >-
+    exec:ffmpeg -hide_banner -loglevel warning
+    -vaapi_device /dev/dri/renderD128
+    -thread_queue_size 512
+    -f v4l2 -input_format yuyv422 -video_size 1920x720 -framerate 60 -i /dev/video0
+    -thread_queue_size 512
+    -f alsa -sample_rate 48000 -i plughw:CARD=Video,DEV=0
+    -map 0:v:0 -map 1:a:0
+    -vf format=nv12,hwupload
+    -c:v h264_vaapi -b:v 8M -g 60 -bf 0
+    -af aresample=48000:async=1 -c:a libopus -application:a lowdelay -ac 2 -b:a 128k
+    -rtsp_transport tcp -f rtsp {output}

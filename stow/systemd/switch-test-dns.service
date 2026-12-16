@@ -1,0 +1,16 @@
+[Unit]
+Description=Local HTTP responder for the Switch connection test
+BindsTo=switch-offline.service
+Requires=switch-test-dns.service
+After=switch-offline.service switch-test-dns.service
+PartOf=switch-offline.service
+
+[Service]
+Type=exec
+DynamicUser=yes
+ExecStart=/usr/bin/python /opt/switch-remote/connection_test.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

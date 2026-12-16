@@ -76,6 +76,7 @@
 [-wh] aria2           cli downloader that supports parallel downloads
 [a--] cups            printing system
 [a--] evtest          event device testing tool
+[--h] stress-ng       stress tester for arch linux
 
 ## package_management -------------------------------------------------------------------------------------------
 [awh] uv              Modern package manager for python
@@ -104,6 +105,9 @@
 [--h] ethtool         tool for reading ethernet data
 [a--] mtr             network diagnostic tool (combines ping and traceroute)
 [a--] nss-mdns        resolve .local hostnames on Linux
+[--h] dnsmasq         lightweight DNS, DHCP, and TFTP server
+[--h] openbsd-netcat  cli tool for tcp and udp connections
+[--h] tcpdump         network packet capture and analysis
 
 ## windows_desktop ----------------------------------------------------------------------------------------------
 [-w-] autohotkey  Keybind manager for Windows
@@ -199,6 +203,9 @@
 [--h] python-cloudscraper    Python library for web scraping
 [a--] tesseract              Python library for image OCR
 [a--] tesseract-data-eng     Python library for image OCR
+[--h] python-aiohttp         Python library for async HTTP servers
+[a--] qt6-5compat            Qt6 compatibility libraries for Qt5
+[a--] qt6ct                  Qt6 configuration tool
 
 ## language_servers ---------------------------------------------------------------------------------------------
 [a-h] svelte-language-server       Language server for Svelte
@@ -234,7 +241,6 @@
 [-w-] r2modman                   mod manager for various games
 [-w-] sudachi                    nintendo switch emulator
 [--h] steamdepotdownloader-bin   steam downloader for soundtracks to Navidrome
-[--h] nuxbt                      nintendo switch controller emulatior
 
 ## fonts --------------------------------------------------------------------------------------------------------
 [aw-] ttf-cascadia-code-nerd         Cascadia Code, patched with Nerd Font icons
@@ -277,10 +283,6 @@
 [a--] perl-file-homedir         Used for LaTex utilities in Neovim
 [a--] perl-yaml-tiny            Used for LaTex utilities in Neovim
 [a--] xdotool                   Used for LaTex utilities in Neovim
-
-## qt_libraries -------------------------------------------------------------------------------------------------
-[a--] qt6-5compat  Qt6 compatibility libraries for Qt5
-[a--] qt6ct        Qt6 configuration tool
 
 ## operating_systems --------------------------------------------------------------------------------------------
 [a--] aarch64-linux-gnu-binutils           GNU binary utilities for AArch64

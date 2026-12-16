@@ -1,0 +1,15 @@
+services:
+  go2rtc:
+    image: alexxit/go2rtc:latest-hardware
+    container_name: go2rtc
+    restart: unless-stopped
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml
+    devices:
+      - /dev/dri:/dev/dri
+      - /dev/v4l/by-id/usb-MACROSILICON_Guermok_USB3_Video_20210623-video-index0:/dev/video0
+      - /dev/snd:/dev/snd
+    ports:
+      - "100.72.60.102:9473:1984"
+      - "100.72.60.102:8555:8555/tcp"
+      - "100.72.60.102:8555:8555/udp"

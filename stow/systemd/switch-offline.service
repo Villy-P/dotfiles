@@ -1,0 +1,11 @@
+[Unit]
+Description=Offline Wi-Fi for the Switch
+Requires=NetworkManager.service
+After=NetworkManager.service nftables.service firewalld.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/usr/bin/nft -f /etc/switch-remote/firewall.nft
+ExecStart=/usr/bin/nmcli --wait 30 connection up id switch-offline ifname wlp0s20f3
+ExecStop=-/usr/bin/nmcli --wait 10 connection down id switch-offline

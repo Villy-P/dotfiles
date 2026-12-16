@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch Play</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font: 15px system-ui, sans-serif;
+    color: #eff4f2;
+    background: #101415;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 1120px; padding: clamp(12px, 3vw, 30px); }
+  header, .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  header { justify-content: space-between; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.035em; }
+  button {
+    color: inherit;
+    font: inherit;
+    background: #242c2d;
+    border: 1px solid #435050;
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    min-height: 38px;
+  }
+  button:hover { background: #333e3e; }
+  button:focus-visible { outline: 2px solid #b7edcb; outline-offset: 2px; }
+  #enable[aria-pressed="false"] { color: #0c2415; background: #b7edcb; border-color: #b7edcb; }
+  #enable[aria-pressed="false"]:hover { background: #d2f6df; }
+  #video {
+    display: block;
+    width: 100%;
+    max-height: calc(100dvh - 140px);
+    aspect-ratio: 16 / 9;
+    border: 1px solid #344142;
+    border-radius: 12px;
+    background: #060809;
+    pointer-events: none;
+  }
+  #video[data-interactive] { pointer-events: auto; }
+  #status { color: #aebabb; margin: 10px 0; }
+  #status[data-tone="ready"] { color: #b7edcb; }
+  #status[data-tone="error"] { color: #ffc1b7; }
+  #controls { border-top: 1px solid #344142; padding: 10px 0 0; margin-top: 12px; }
+  #pad { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); gap: 7px; }
+  #pad button { touch-action: none; }
+  #pad button[data-held] { background: #b7edcb; color: #0c2415; }
+  #keys { color: #aebabb; margin-bottom: 0; }
+  @media (max-width: 550px) {
+    header { align-items: flex-start; }
+    .toolbar { width: 100%; }
+    #video { max-height: none; }
+  }
+  #capture:fullscreen {
+    background: #000;
+  }
+  #capture:fullscreen #video {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Switch Play</h1>
+  <div class="toolbar">
+    <button id="enable" type="button" aria-pressed="false">Enable controls</button>
+    <button id="fullscreen" type="button" aria-controls="capture" aria-pressed="false">Fullscreen capture</button>
+    <button id="video-mode" type="button" aria-pressed="false">Interact with video</button>
+    <button id="show-controls" type="button" aria-controls="controls" aria-expanded="true">Hide buttons</button>
+  </div>
+</header>
+
+<div id="capture" tabindex="-1">
+  <iframe id="video"
+    title="Switch capture"
+    src="https://pavilionlab.tailc8658b.ts.net:8476/stream.html?src=switch&amp;mode=webrtc"
+    allow="autoplay; fullscreen"
+    tabindex="-1"></iframe>
+</div>
+<p id="status" role="status">Controls paused</p>
+<section id="controls" aria-label="On-screen controller">
+  <div id="pad"></div>
+  <p id="keys">Arrow keys for the D-pad. Z/X for A/B, A/S for Y/X, Q/W for L/R, Enter for +, and H for HOME.</p>
+</section>
+
+<script>
+const capture = document.querySelector("#capture");
+const video = document.querySelector("#video");
+const enable = document.querySelector("#enable");
+const fullscreen = document.querySelector("#fullscreen");
+const videoMode = document.querySelector("#video-mode");
+const showControls = document.querySelector("#show-controls");
+const controls = document.querySelector("#controls");
+const pad = document.querySelector("#pad");
+const status = document.querySelector("#status");
+
+const keyBindings = {
+  ArrowUp: "DUP", ArrowDown: "DDOWN", ArrowLeft: "DLEFT", ArrowRight: "DRIGHT",
+  KeyZ: "A", KeyX: "B", KeyA: "Y", KeyS: "X", KeyQ: "L", KeyW: "R",
+  Digit1: "ZL", Digit2: "ZR", Enter: "PLUS", Backspace: "MINUS", KeyH: "HOME"
+};
+
+// Firefox layout (the browser reports mapping === "standard" for the 8BitDo Ultimate 2C,
+// but puts the right stick on buttons 6/7 and the triggers on axes 6/7)
+const gamepadButtons = [
+  "B", "A", "Y", "X", "L", "R", null, null, "MINUS", "PLUS",
+  "LSTICK", "RSTICK", "DUP", "DDOWN", "DLEFT", "DRIGHT", "HOME"
+];
+
+// Chromium layout for the 8BitDo Ultimate 2C (from the recorded inputs).
+// Right stick = axes 2/3, d-pad = hat on axes 6/7. If A/B or X/Y feel swapped
+// on the Switch, swap those two names here.
+const rawButtons = {
+  0: "A", 1: "B", 3: "X", 4: "Y", 6: "L", 7: "R", 8: "ZL", 9: "ZR",
+  10: "MINUS", 11: "PLUS", 13: "LSTICK", 14: "RSTICK"
+};
+
+const buttonLabels = [
+  ["DUP", "↑"], ["DDOWN", "↓"], ["DLEFT", "←"], ["DRIGHT", "→"],
+  ["A", "A"], ["B", "B"], ["X", "X"], ["Y", "Y"],
+  ["L", "L"], ["R", "R"], ["ZL", "ZL"], ["ZR", "ZR"],
+  ["MINUS", "−"], ["PLUS", "+"], ["HOME", "HOME"], ["CAPTURE", "Capture"]
+];
+const neutral = { buttons: [], axes: [0, 0, 0, 0] };
+const held = new Map();
+const minimumHold = new Map();
+let enabled = false;
+let socket = null;
+let ready = false;
+let serializedState = "";
+let lastSent = 0;
+let retryAt = 0;
+let resting = null;
+let restSamples = [];
+let zlUntil = 0;
+let zrUntil = 0;
+
+function showStatus(message, tone = "") {
+  if (status.textContent !== message) status.textContent = message;
+  status.dataset.tone = tone;
+}
+
+function connectController() {
+  const url = new URL("/socket", location.href);
+  url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+  const connection = new WebSocket(url);
+  socket = connection;
+  ready = false;
+  let failure = "Controller connection lost.";
+  connection.addEventListener("message", event => {
+    if (socket !== connection) return;
+    const next = JSON.parse(event.data).status;
+    if (next === "ready") {
+      ready = true;
+      serializedState = "";
+      lastSent = 0;
+      showStatus("Controller ready", "ready");
+    } else if (next === "busy") {
+      failure = "Another controller session is active.";
+    } else if (next === "unreachable") {
+      failure = "The bridge cannot reach the Switch on port 6000.";
+    }
+  });
+  connection.addEventListener("close", () => {
+    if (socket !== connection) return;
+    socket = null;
+    ready = false;
+    retryAt = performance.now() + 600;
+    showStatus(`${failure} Retrying…`, "error");
+  });
+}
+
+function pause() {
+  if (!enabled) return;
+  enabled = false;
+  held.clear();
+  minimumHold.clear();
+  const connection = socket;
+  socket = null;
+  ready = false;
+  if (connection?.readyState === WebSocket.OPEN) connection.send(JSON.stringify(neutral));
+  connection?.close();
+  for (const button of pad.children) button.removeAttribute("data-held");
+  enable.setAttribute("aria-pressed", "false");
+  enable.textContent = "Enable controls";
+  showStatus("Controls paused");
+}
+
+function setVideoMode(interactive) {
+  video.toggleAttribute("data-interactive", interactive);
+  videoMode.setAttribute("aria-pressed", String(interactive));
+  videoMode.textContent = interactive ? "Lock video controls" : "Interact with video";
+  if (interactive) pause();
+}
+
+enable.addEventListener("click", () => {
+  if (enabled) return pause();
+  setVideoMode(false);
+  enabled = true;
+  retryAt = 0;
+  enable.setAttribute("aria-pressed", "true");
+  enable.textContent = "Pause controls";
+  enable.blur();
+  showStatus("Connecting to Switch…");
+});
+
+videoMode.addEventListener("click", () => setVideoMode(!video.hasAttribute("data-interactive")));
+
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.addEventListener("click", async () => {
+  fullscreen.blur();
+  try {
+    if (document.fullscreenElement === capture) {
+      await document.exitFullscreen();
+    } else {
+      setVideoMode(false);
+      await capture.requestFullscreen();
+    }
+  } catch {
+    showStatus("Fullscreen is unavailable in this browser window.", "error");
+  }
+});
+document.addEventListener("fullscreenchange", () => {
+  const active = document.fullscreenElement === capture;
+  if (active) capture.focus({ preventScroll: true });
+  fullscreen.setAttribute("aria-pressed", String(active));
+  fullscreen.textContent = active ? "Exit fullscreen" : "Fullscreen capture";
+});
+
+showControls.addEventListener("click", () => {
+  controls.hidden = !controls.hidden;
+  showControls.setAttribute("aria-expanded", String(!controls.hidden));
+  showControls.textContent = controls.hidden ? "Show buttons" : "Hide buttons";
+});
+
+function hold(source, button) {
+  if (!held.has(source)) minimumHold.set(button, performance.now() + 100);
+  held.set(source, button);
+}
+
+for (const [name, label] of buttonLabels) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.setAttribute("aria-label", name);
+  button.addEventListener("pointerdown", event => {
+    if (!enabled) return;
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    hold(event.pointerId, name);
+    button.setAttribute("data-held", "");
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    button.addEventListener(type, event => {
+      held.delete(event.pointerId);
+      button.removeAttribute("data-held");
+    });
+  }
+  button.addEventListener("click", event => {
+    if (enabled && event.detail === 0) minimumHold.set(name, performance.now() + 100);
+  });
+  pad.append(button);
+}
+
+window.addEventListener("keydown", event => {
+  if (!enabled || !keyBindings[event.code]) return;
+  if (event.target instanceof HTMLElement && event.target.closest("button, input, select, textarea")) return;
+  event.preventDefault();
+  hold(event.code, keyBindings[event.code]);
+});
+window.addEventListener("keyup", event => held.delete(event.code));
+window.addEventListener("blur", pause);
+window.addEventListener("pagehide", pause);
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+
+function findGamepad(now) {
+  let connected;
+  try {
+    connected = Array.from(navigator.getGamepads?.() ?? []).find(device => device?.connected);
+  } catch {}
+  if (!connected) {
+    resting = null;
+    restSamples = [];
+    zlUntil = 0;
+    zrUntil = 0;
+    return null;
+  }
+  const id = `${connected.index}:${connected.id}`;
+  if (resting?.id !== id) {
+    resting = { id, until: now + 180, ready: false };
+    restSamples = [];
+    zlUntil = 0;
+    zrUntil = 0;
+  }
+  // Resting-position calibration is only used by the Firefox ("standard") path.
+  if (!resting.ready) {
+    restSamples.push([
+      connected.buttons[6]?.value ?? 0.5, connected.buttons[7]?.value ?? 0.5,
+      connected.axes[7] ?? -1, connected.axes[6] ?? -1
+    ]);
+    if (now >= resting.until) {
+      const median = column => {
+        const values = restSamples.map(sample => sample[column]).sort((a, b) => a - b);
+        return values[Math.floor(values.length / 2)];
+      };
+      Object.assign(resting, { rightX: median(0), rightY: median(1), zl: median(2), zr: median(3), ready: true });
+      restSamples = [];
+    }
+  }
+  return connected;
+}
+
+function stickFromButton(button, center) {
+  const current = button?.value;
+  if (!Number.isFinite(current)) return 0;
+  const difference = current - center;
+  const range = difference > 0 ? 1 - center : center;
+  if (Math.abs(difference) < 0.12 || range <= 0) return 0;
+  return difference / range;
+}
+
+function triggerFromAxis(value, center) {
+  return Number.isFinite(value) && (center > 0.55 ? center - value : value - center) >= 0.6;
+}
+
+function readState(now, gamepad) {
+  const buttons = new Set(held.values());
+  for (const [button, until] of minimumHold) {
+    if (until > now) buttons.add(button);
+    else minimumHold.delete(button);
+  }
+  if (!gamepad) return { buttons: [...buttons].sort(), axes: [0, 0, 0, 0] };
+
+  const leftX = gamepad.axes[0];
+  const leftY = -gamepad.axes[1];
+  let rightX = 0;
+  let rightY = 0;
+
+  if (gamepad.mapping === "standard") {
+    // Firefox path, with a guard against trigger/right-stick cross-talk:
+    // ZL drags the right stick's X channel and ZR drags its Y channel.
+    gamepadButtons.forEach((button, index) => {
+      if (button && gamepad.buttons[index]?.pressed) buttons.add(button);
+    });
+    if (resting.ready) {
+      if (triggerFromAxis(gamepad.axes[7], resting.zl)) { buttons.add("ZL"); zlUntil = now + 150; }
+      if (triggerFromAxis(gamepad.axes[6], resting.zr)) { buttons.add("ZR"); zrUntil = now + 150; }
+      rightX = now < zlUntil ? 0 : stickFromButton(gamepad.buttons[6], resting.rightX);
+      rightY = now < zrUntil ? 0 : -stickFromButton(gamepad.buttons[7], resting.rightY);
+    }
+  } else {
+    // Chromium path: right stick on axes 2/3, d-pad is a hat on axes 6/7.
+    for (const [index, name] of Object.entries(rawButtons)) {
+      if (gamepad.buttons[index]?.pressed) buttons.add(name);
+    }
+    const hatX = gamepad.axes[6] ?? 0;
+    const hatY = gamepad.axes[7] ?? 0;
+    if (hatY < -0.5) buttons.add("DUP");
+    if (hatY > 0.5) buttons.add("DDOWN");
+    if (hatX < -0.5) buttons.add("DLEFT");
+    if (hatX > 0.5) buttons.add("DRIGHT");
+    rightX = gamepad.axes[2];
+    rightY = -gamepad.axes[3];
+  }
+
+  const axes = [leftX, leftY, rightX, rightY].map((raw, index) => {
+    if (!Number.isFinite(raw) || Math.abs(raw) < (index < 2 ? 0.13 : 0.22)) return 0;
+    return Math.round(Math.max(-1, Math.min(1, raw)) * 32767);
+  });
+  return { buttons: [...buttons].sort(), axes };
+}
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const gamepad = findGamepad(now);
+  if (!enabled || now < retryAt) return;
+  if (!socket) {
+    connectController();
+    return;
+  }
+  if (!ready || socket.readyState !== WebSocket.OPEN || socket.bufferedAmount > 0) return;
+
+  const encoded = JSON.stringify(readState(now, gamepad));
+  if (encoded === serializedState && now - lastSent < 250) return;
+  socket.send(encoded);
+  serializedState = encoded;
+  lastSent = now;
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
