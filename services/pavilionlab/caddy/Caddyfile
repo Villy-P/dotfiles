@@ -145,3 +145,21 @@ pavilionlab.tailc8658b.ts.net:8474 {
     import ts_tls
     reverse_proxy elitebooklab:8080
 }
+pavilionlab.tailc8658b.ts.net:8476 {
+    import ts_tls
+    reverse_proxy elitebooklab:9473
+}
+pavilionlab.tailc8658b.ts.net:8475 {
+    import ts_tls
+
+    reverse_proxy elitebooklab:8787 {
+        header_up Host 127.0.0.1:8787
+    }
+}
+pavilionlab.tailc8658b.ts.net:8477 {
+    import ts_tls
+
+    reverse_proxy elitebooklab:8787 {
+        header_up Host 127.0.0.1:8787
+    }
+}

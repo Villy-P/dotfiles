@@ -41,9 +41,13 @@ services:
       - "8472:8472"
       - "8473:8473"
       - "8474:8474"
+      - "8475:8475"
+      - "8476:8476"
+      - "8477:8477"
     volumes:
       - /home/valerius/dotfiles/services/pavilionlab/caddy/Caddyfile:/etc/caddy/Caddyfile
       - ./certs:/certs:ro
+      - ./switch:/switch:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:
