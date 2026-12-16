@@ -1,8 +1,4 @@
 7zip
-aarch64-linux-gnu-binutils
-aarch64-linux-gnu-gcc
-aarch64-linux-gnu-glibc
-aarch64-linux-gnu-linux-api-headers
 awww
 base
 base-devel
@@ -24,7 +20,6 @@ cpufetch
 cups
 directx-shader-compiler
 doxygen
-edk2-aarch64
 efibootmgr
 eslint
 evtest
@@ -55,9 +50,7 @@ iw
 jq
 kitty
 less
-libisoburn
 libva-utils
-limine
 linux
 linux-firmware
 linux-headers
@@ -96,8 +89,8 @@ pkgfile
 playerctl
 prettier
 prismlauncher
+progress
 pyright
-qemu-system-aarch64
 qt6-5compat
 qt6-languageserver
 qt6ct

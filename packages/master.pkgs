@@ -77,6 +77,7 @@
 [a---] cups            printing system
 [a---] evtest          event device testing tool
 [--h-] stress-ng       stress tester for arch linux
+[a---] progress        shows progress for coreutils commands (cp, mv, dd, etc)
 
 ## package_management --------------------------------------------------------------------------------------------
 [awh-] uv              Modern package manager for python
@@ -136,7 +137,7 @@
 [a---] wf-recorder                  screen recording utility for Wayland
 [a---] wtype                        simulate keyboard input for Wayland
 
-## switch_cfw ---------------------------------------------------------------------------------------------------
+## switch_cfw ----------------------------------------------------------------------------------------------------
 [---s] atmosphere  custom switch firmware (bundles hbmenu, daybreak, haze)
 [---s] hekate      switch bootloader (includes nyx)
 
@@ -298,16 +299,6 @@
 [a---] perl-file-homedir         Used for LaTex utilities in Neovim
 [a---] perl-yaml-tiny            Used for LaTex utilities in Neovim
 [a---] xdotool                   Used for LaTex utilities in Neovim
-
-## operating_systems ---------------------------------------------------------------------------------------------
-[a---] aarch64-linux-gnu-binutils           GNU binary utilities for AArch64
-[a---] aarch64-linux-gnu-gcc                GNU Compiler Collection for AArch64
-[a---] aarch64-linux-gnu-glibc              GNU C Library for AArch64
-[a---] aarch64-linux-gnu-linux-api-headers  Linux API headers for AArch64
-[a---] edk2-aarch64                         UEFI firmware for AArch64
-[a---] libisoburn                           ISO image burning tool
-[a---] limine                               bootloader
-[a---] qemu-system-aarch64                  QEMU emulator for AArch64
 
 ## remote_desktop ------------------------------------------------------------------------------------------------
 [aw--] sunshine      streaming host
