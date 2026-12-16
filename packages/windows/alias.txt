@@ -2,5 +2,5 @@ gh github-cli
 charm-gum gum
 tree-sitter tree-sitter-cli
 helium
-CascadiaCode-NF-Mono ttf-cascadia-code-nerd
-SumatraPDF sumatrapdf
+cascadiacode-nf-mono ttf-cascadia-code-nerd
+sumatrapdf sumatrapdf

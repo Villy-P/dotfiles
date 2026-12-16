@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-systems=(archlinux windows homelab)
-INITIAL_COLUMNS="archlinux windows homelab" 
+systems=(archlinux windows homelab switch)
+INITIAL_COLUMNS="archlinux windows homelab switch" 
 
 printf "Select a system to generate package info for:\n"
 SYSTEM_PKG=$(gum choose "${systems[@]}")
@@ -48,6 +48,14 @@ if [[ $SYSTEM_PKG == "windows" ]]; then
     ALL_PACKAGES="$SCOOP_PACKAGES"
 fi
 
+if [[ $SYSTEM_PKG == "switch" ]]; then
+    UNLISTED_PACKAGES=$'Atmosphere\nHekate'
+    SWITCH_PACKAGES=$(find ~/switch/switch -maxdepth 1 -name '*.nro' -printf '%f\n' | sed 's/\.nro$//' | sort)
+    printf '%s\n' "${UNLISTED_PACKAGES}" >"$PACKAGE_DIR/unlisted.txt"
+    printf '%s\n' "${SWITCH_PACKAGES}" >"$PACKAGE_DIR/switch.txt"
+    ALL_PACKAGES="${SWITCH_PACKAGES}"$'\n'"${UNLISTED_PACKAGES}"
+fi
+
 apply_aliases() {
     local alias_file="$PACKAGE_DIR/alias.txt"
     if [[ -f $alias_file ]]; then
@@ -67,7 +75,7 @@ apply_aliases() {
     fi
 }
 
-ALL_PACKAGES=$(printf '%s\n' "$ALL_PACKAGES" | apply_aliases)
+ALL_PACKAGES=$(printf '%s\n' "$ALL_PACKAGES" | tr '[:upper:]' '[:lower:]' | apply_aliases)
 
 header=$(sed -n '/^# columns:/{s/^# columns: *//p;q}' "$PACKAGE_MASTER")
 read -ra cols <<<"${header:-$INITIAL_COLUMNS}"
