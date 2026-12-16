@@ -2,7 +2,7 @@ destroy table inet switch_offline
 table inet switch_offline {
 	chain forward {
 		type filter hook forward priority filter - 10; policy accept;
-		iifname "wlp0s20f3" counter packets 0 bytes 0 drop
+		iifname "wlp0s20f3" counter drop
 	}
 
 	chain input {
@@ -10,7 +10,8 @@ table inet switch_offline {
 		iifname "wlp0s20f3" ip saddr 10.77.19.2 ip daddr 10.77.19.1 tcp dport 18080 accept
 		iifname "wlp0s20f3" ip saddr 10.77.19.2 ip daddr 10.77.19.1 udp dport 53 accept
 		iifname "wlp0s20f3" ip saddr 10.77.19.2 tcp sport 6000 ct state established accept
-		iifname "wlp0s20f3" counter packets 61 bytes 8753 drop
+		iifname "wlp0s20f3" ip saddr 10.77.19.2 ip daddr 10.77.19.1 ct state established,related accept
+		iifname "wlp0s20f3" counter drop
 	}
 
 	chain ctest_redirect {
