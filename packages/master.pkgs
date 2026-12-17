@@ -1,24 +1,25 @@
 # columns: archlinux windows homelab switch
 # legend:  a = archlinux   w = windows   h = homelab   s = switch   - = not installed
 
-## kernel --------------------------------------------------------------------------------------------------------
+## kernel ----------------------------------------------------------------------------------------------------
 [a-h-] linux           the kernel itself
 [a---] linux-headers   needed to build dkms modules (nvidia) against the kernel
-[a-h-] linux-firmware  firmware blobs for hardware support
+[a-hs] linux-firmware  firmware blobs for hardware support
 
-## bootloader ----------------------------------------------------------------------------------------------------
+## bootloader ------------------------------------------------------------------------------------------------
 [a-h-] grub        bootloader
 [a-h-] grub-btrfs  GRUB plugin for booting Btrfs snapshots
 [a---] os-prober   detect other OSes for GRUB
 [a-h-] efibootmgr  manage UEFI boot entries
 
-## base_system ---------------------------------------------------------------------------------------------------
+## base_system -----------------------------------------------------------------------------------------------
 [a-h-] libva-utils        VA-API utilities for video acceleration
 [a-h-] base               core Arch base package group
+[---s] nx-base            core Nintendo switch package group
 [a-h-] base-devel         build tools (makepkg deps, compilers, etc), needed for AUR
 [a-h-] snapper            Btrfs snapshot management tool
 [a-h-] zram-generator     create compressed swap in RAM
-[a-h-] sudo               privilege escalation
+[a-hs] sudo               privilege escalation
 [a-h-] inotify-tools      file system event monitoring
 [a-h-] mkinitcpio         Bash script to create initramfs images
 [a---] upower             power management service
@@ -27,7 +28,7 @@
 [a---] mpd-mpris          MPRIS plugin for MPD
 [a---] mpv-mpris          MPRIS plugin for MPV
 [a---] nbfc-linux         fan control for laptops
-[awh-] less               pager program
+[awhs] less               pager program
 [--h-] powertop           power consumption analyzer and tuning tool
 [--h-] tlp                laptop power management and battery optimizer
 [a---] man-db             database for man pages
@@ -37,25 +38,25 @@
 [--h-] inetutils          includes hostname command
 [--h-] earlyoom           systemctl service to delete processes that would take down server
 
-## monitoring ----------------------------------------------------------------------------------------------------
+## monitoring ------------------------------------------------------------------------------------------------
 [--h-] prometheus-node-exporter  Tool to export server data (RAM, CPU, etc.)
 [a-h-] smartmontools             SMART data drive analysis
 
-## filesystem ----------------------------------------------------------------------------------------------------
+## filesystem ------------------------------------------------------------------------------------------------
 [a-h-] btrfs-progs  Btrfs filesystem utilities
 [a---] exfatprogs   tools for exFAT filesystem support
 [--h-] gdu          Monitor filesystem size
 [--h-] nfs-utils    utility for mounting remote filesystems
 
-## cli_tools -----------------------------------------------------------------------------------------------------
-[a-h-] wget            tool to extract data from web servers
+## cli_tools -------------------------------------------------------------------------------------------------
+[a-hs] wget            tool to extract data from web servers
 [awh-] ripgrep         command line search tool
 [awh-] btop            resource monitor
-[awh-] bat             cat clone with syntax highlighting and Git integration
+[awhs] bat             cat clone with syntax highlighting and Git integration
 [awh-] jq              JSON processor
 [--h-] pup             HTML processor
-[awh-] gum             tool for prompting users in the terminal
-[awh-] eza             modern replacement for ls
+[awhs] gum             tool for prompting users in the terminal
+[awhs] eza             modern replacement for ls
 [awh-] 7zip            tool for extracting files from 7z archives
 [awh-] zoxide          modern replacement for cd
 [awh-] yazi            file manager
@@ -79,7 +80,7 @@
 [--h-] stress-ng       stress tester for arch linux
 [a---] progress        shows progress for coreutils commands (cp, mv, dd, etc)
 
-## package_management --------------------------------------------------------------------------------------------
+## package_management ----------------------------------------------------------------------------------------
 [awh-] uv              Modern package manager for python
 [a---] luarocks        Lua package manager
 [a-h-] yay             AUR helper
@@ -87,17 +88,19 @@
 [a---] aur-scanner     AUR package scanner for malware and security issues
 [a---] nix             package manager and build system
 [a-h-] pacman-contrib  pacman Utilities
+[---s] equivs          ubuntu tool to create dummy packages
 
-## audio ---------------------------------------------------------------------------------------------------------
+## audio -----------------------------------------------------------------------------------------------------
 [a---] pipewire-pulse  PulseAudio-compatible layer for PipeWire
 [a---] playerctl       control media players from the command line
 [--h-] alsa-utils      utility library to test sound
 [--h-] sof-firmware    audio firmware for intel chips
 
-## networking ----------------------------------------------------------------------------------------------------
-[a-h-] networkmanager  network connection management
+## networking ------------------------------------------------------------------------------------------------
+[a-hs] networkmanager  network connection management
 [a---] reflector       automatically changes mirror locations
 [--h-] ufw             uncomplicated firewall frontend for iptables/nftables
+[---s] iptables        legacy firewall
 [--h-] fail2ban        bans IPs with repeated failed logins (ssh brute force, etc)
 [--h-] nethogs         per-process network bandwidth monitor
 [a---] iperf3          measure network bandwidth between two hosts
@@ -110,7 +113,7 @@
 [--h-] openbsd-netcat  cli tool for tcp and udp connections
 [--h-] tcpdump         network packet capture and analysis
 
-## windows_desktop -----------------------------------------------------------------------------------------------
+## windows_desktop -------------------------------------------------------------------------------------------
 [-w--] autohotkey  Keybind manager for Windows
 [-w--] komorebi    tiling manager for Windows
 [-w--] whkd        hotkey daemon
@@ -118,7 +121,7 @@
 [-w--] powertoys   various tweaks for windows
 [-w--] dark        tool for inspecting windows msi installers
 
-## hyprland_desktop ----------------------------------------------------------------------------------------------
+## hyprland_desktop ------------------------------------------------------------------------------------------
 [a---] hyprland                     the Hyprland Wayland compositor/window manager
 [a---] hyprpicker                   color picker for Hyprland
 [a---] hypridle                     idle management for Hyprland
@@ -137,11 +140,11 @@
 [a---] wf-recorder                  screen recording utility for Wayland
 [a---] wtype                        simulate keyboard input for Wayland
 
-## switch_cfw ----------------------------------------------------------------------------------------------------
+## switch_cfw ------------------------------------------------------------------------------------------------
 [---s] atmosphere  custom switch firmware (bundles hbmenu, daybreak, haze)
 [---s] hekate      switch bootloader (includes nyx)
 
-## switch_homebrew -----------------------------------------------------------------------------------------------
+## switch_homebrew -------------------------------------------------------------------------------------------
 [---s] daybreak           fireware installer and updater for switch
 [---s] ftpd               FTP server for the switch
 [---s] goldleaf           NSP installer, file manager, and title manager
@@ -152,42 +155,43 @@
 [---s] reboot_to_payload  reboots switch into hekate
 [---s] atmosphere         custom switch fireware
 
-## peripherals ---------------------------------------------------------------------------------------------------
+## peripherals -----------------------------------------------------------------------------------------------
 [a---] openrgb    RGB lighting control for various devices
 [a---] i2c-tools  I2C bus utilities for hardware communication
 
-## shell_environment ---------------------------------------------------------------------------------------------
+## shell_environment -----------------------------------------------------------------------------------------
 [a---] kitty                    terminal emulator
 [-w--] wezterm-nightly          terminal emulator
-[awh-] fastfetch                system info fetch tool
+[awhs] fastfetch                system info fetch tool
 [awh-] onefetch                 git repository info fetch tool
 [awh-] cpufetch                 CPU info fetch tool
-[awh-] starship                 cross-shell prompt
-[a-h-] zsh                      shell
+[awhs] starship                 cross-shell prompt
+[a-hs] zsh                      shell
 [a-h-] zsh-autosuggestions      Zsh plugin for command suggestions based on history
 [a-h-] zsh-syntax-highlighting  Zsh plugin for syntax highlighting of commands
 [-w--] pwsh                     Powershell 7
 [a-h-] tmux                     Terminal multiplexer
 [-w--] psmux                    Terminal multiplexer for Windows
+[---s] ncurses-term             terminal definitions for SSH
 
-## editors -------------------------------------------------------------------------------------------------------
-[awh-] neovim               advanced terminal text editor
+## editors ---------------------------------------------------------------------------------------------------
+[awhs] neovim               advanced terminal text editor
 [a---] zathura              document viewer
 [a---] zathura-pdf-poppler  pdf support for zathura
 [-w--] sumatrapdf           document viewer for Windows
 
-## productivity --------------------------------------------------------------------------------------------------
+## productivity ----------------------------------------------------------------------------------------------
 [a---] tiled         map editor for 2D games
 [a---] openai-codex  AI code generation tool
 
-## development ---------------------------------------------------------------------------------------------------
+## development -----------------------------------------------------------------------------------------------
 [aw--] ninja            build system
-[awh-] git              version control
+[awhs] git              version control
 [awh-] github-cli       GitHub command-line interface
 [a---] clang            C/C++ compiler
 [aw--] cmake            build system generator
 [aw--] doxygen          documentation generator
-[a-h-] openssh          OpenSSH server and client
+[a-hs] openssh          OpenSSH server and client
 [awh-] tree-sitter-cli  plugin for NeoVim
 [a---] supabase         Supabase command-line interface
 [a---] bear             generate compilation database for C/C++ projects
@@ -195,23 +199,23 @@
 [a---] pre-commit       framework for managing and maintaining multi-language pre-commit hooks
 [awh-] mise             polyglot runtime manager (node, pnpm, java, etc.)
 
-## containers ----------------------------------------------------------------------------------------------------
+## containers ------------------------------------------------------------------------------------------------
 [--h-] docker          container runtime and management tool
 [--h-] docker-compose  define and run multi-container apps from a YAML file
 
-## linters -------------------------------------------------------------------------------------------------------
+## linters ---------------------------------------------------------------------------------------------------
 [a-h-] markdownlint-cli2  linter for Markdown
 [a-h-] eslint             linter for Javascript family
 [a---] checkstyle         Java static analysis tool
 [--h-] yamllint           linter for YAML files
 
-## formatters ----------------------------------------------------------------------------------------------------
+## formatters ------------------------------------------------------------------------------------------------
 [awh-] shfmt      formatter for Bash
 [awh-] stylua     formatter for Lua
 [a-h-] prettier   formatter for Javascript family
 [a-h-] prettierd  formatter daemon for Javascript family
 
-## libraries -----------------------------------------------------------------------------------------------------
+## libraries -------------------------------------------------------------------------------------------------
 [a---] boost                  C++ libraries
 [a---] freeglut               OpenGL utility library
 [a---] glew                   OpenGL Extension Wrangler Library
@@ -223,7 +227,7 @@
 [a---] qt6-5compat            Qt6 compatibility libraries for Qt5
 [a---] qt6ct                  Qt6 configuration tool
 
-## language_servers ----------------------------------------------------------------------------------------------
+## language_servers ------------------------------------------------------------------------------------------
 [a-h-] svelte-language-server       Language server for Svelte
 [a-h-] taplo-cli                    Language server for TOML
 [a-h-] bash-language-server         Language server for Bash
@@ -239,12 +243,12 @@
 [--h-] yaml-language-server         Language server for YAML files
 [--h-] rust-analyzer                Language server for Rust
 
-## browsers ------------------------------------------------------------------------------------------------------
+## browsers --------------------------------------------------------------------------------------------------
 [aw--] zen-browser          web browser
 [aw--] helium               web browser for testing chrome apps
 [a---] torbrowser-launcher  private web and anonymous web browser
 
-## gaming --------------------------------------------------------------------------------------------------------
+## gaming ----------------------------------------------------------------------------------------------------
 [aw--] steam                      game platform/launcher
 [a---] stardrop                   game launcher for Stardew Valley mods
 [a---] heroic-games-launcher-bin  Epic Games/GOG Launcher for Linux
@@ -258,7 +262,7 @@
 [-w--] sudachi                    nintendo switch emulator
 [--h-] steamdepotdownloader-bin   steam downloader for soundtracks to Navidrome
 
-## fonts ---------------------------------------------------------------------------------------------------------
+## fonts -----------------------------------------------------------------------------------------------------
 [aw--] ttf-cascadia-code-nerd         Cascadia Code, patched with Nerd Font icons
 [a---] noto-fonts-emoji               Noto Emoji font for emoji support
 [a---] noto-fonts-cjk                 Noto CJK fonts for Chinese, Japanese, and Korean support
@@ -268,27 +272,27 @@
 [a---] ttf-jetbrains-mono-nerd        JetBrains Mono, patched with Nerd Font icons
 [a---] ttf-nerd-fonts-symbols-common  Nerd Font symbols for common icons
 
-## screenshots ---------------------------------------------------------------------------------------------------
+## screenshots -----------------------------------------------------------------------------------------------
 [a---] grim           screenshot utility for Wayland
 [a---] slurp          select a region of the screen for screenshots
 [a---] swappy         screenshot annotation tool
 [a---] grimblast-git  screenshot utility for Wayland with additional features
 
-## bluetooth -----------------------------------------------------------------------------------------------------
-[a-h-] bluez        Bluetooth protocol stack
+## bluetooth -------------------------------------------------------------------------------------------------
+[a-hs] bluez        Bluetooth protocol stack
 [a-h-] bluez-utils  Bluetooth utilities
 
-## usb -----------------------------------------------------------------------------------------------------------
+## usb -------------------------------------------------------------------------------------------------------
 [a---] udiskie     automatically mount and unmount removable media
 [a---] ventoy-bin  bootable USB creation tool
 
-## vpn -----------------------------------------------------------------------------------------------------------
-[awh-] tailscale  Virtual private network client
+## vpn -------------------------------------------------------------------------------------------------------
+[awhs] tailscale  Virtual private network client
 
-## recording -----------------------------------------------------------------------------------------------------
+## recording -------------------------------------------------------------------------------------------------
 [a---] obs-studio  Open Broadcaster Software for video recording and live streaming
 
-## latex ---------------------------------------------------------------------------------------------------------
+## latex -----------------------------------------------------------------------------------------------------
 [a---] texlive-basic             Base LaTex support
 [a---] texlive-bin               LaTex utilites
 [a---] texlive-binextra          Extra LaTex utilities
@@ -300,11 +304,11 @@
 [a---] perl-yaml-tiny            Used for LaTex utilities in Neovim
 [a---] xdotool                   Used for LaTex utilities in Neovim
 
-## remote_desktop ------------------------------------------------------------------------------------------------
+## remote_desktop --------------------------------------------------------------------------------------------
 [aw--] sunshine      streaming host
 [a---] moonlight-qt  streaming client
 
-## kodi ----------------------------------------------------------------------------------------------------------
+## kodi ------------------------------------------------------------------------------------------------------
 [--h-] kodi                             media center for custom smart TV
 [--h-] kodi-addon-inputstream-adaptive  kodi addon for protected streams and adaptive streaming
 [--h-] kodi-standalone-service          systemd file for kodi

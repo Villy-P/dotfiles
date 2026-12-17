@@ -50,12 +50,14 @@ fi
 
 if [[ $SYSTEM_PKG == "switch" ]]; then
     UNLISTED_PACKAGES=$'Atmosphere\nHekate'
-    SWITCH_PACKAGES=$(find "/media/valerius/SWITCH SD" -maxdepth 1 -name '*.nro' -printf '%f\n' | sed 's/\.nro$//' | sort)
+    SWITCH_PACKAGES=$(find "/media/valerius/SWITCH SD/switch" -maxdepth 1 -name '*.nro' -printf '%f\n' | sed 's/\.nro$//' | sort)
     SWITCH_LINUX_PACKAGES=$(apt-mark showmanual)
+    SWITCH_BREW_PACKAGES=$(brew list --installed-on-request)
     printf '%s\n' "${UNLISTED_PACKAGES}" >"$PACKAGE_DIR/unlisted.txt"
     printf '%s\n' "${SWITCH_PACKAGES}" >"$PACKAGE_DIR/switch.txt"
     printf '%s\n' "${SWITCH_LINUX_PACKAGES}" >"$PACKAGE_DIR/switch_linux.txt"
-    ALL_PACKAGES="${SWITCH_PACKAGES}"$'\n'"${UNLISTED_PACKAGES}"$'\n'"${SWITCH_LINUX_PACKAGES}"
+    printf '%s\n' "${SWITCH_BREW_PACKAGES}" >"$PACKAGE_DIR/brew.txt"
+    ALL_PACKAGES="${SWITCH_PACKAGES}"$'\n'"${UNLISTED_PACKAGES}"$'\n'"${SWITCH_LINUX_PACKAGES}"$'\n'"${SWITCH_BREW_PACKAGES}"
 fi
 
 apply_aliases() {

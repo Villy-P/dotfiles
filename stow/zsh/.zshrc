@@ -21,6 +21,8 @@ eval "$(uvx --generate-shell-completion zsh)"
 
 eval "$(mise activate zsh)"
 
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+
 # Set up key bindings
 bindkey '^H' backward-kill-word
 bindkey ';5D' backward-word
