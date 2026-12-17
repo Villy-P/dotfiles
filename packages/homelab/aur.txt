@@ -1,6 +1,5 @@
 ani-cli
 khinsider-git
-kodi-standalone-service
 luffy-bin
 megatools
 prettierd

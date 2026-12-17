@@ -33,6 +33,7 @@ imagemagick
 inetutils
 inotify-tools
 iotop
+iperf3
 jq
 kodi
 kodi-addon-inputstream-adaptive
@@ -46,14 +47,21 @@ lua-language-server
 markdownlint-cli2
 mise
 mkinitcpio
+mpd
 neovim
 nethogs
 networkmanager
 nfs-utils
+nmap
 onefetch
+openai-codex
 openbsd-netcat
 openssh
 pacman-contrib
+pipewire
+pipewire-alsa
+pipewire-audio
+pipewire-pulse
 pkgfile
 powertop
 prettier
@@ -81,6 +89,8 @@ tailscale
 tailwindcss-language-server
 taplo-cli
 tcpdump
+tesseract
+tesseract-data-eng
 tlp
 tmux
 tree-sitter-cli
@@ -88,6 +98,7 @@ typescript-language-server
 ufw
 uv
 wget
+wireplumber
 yaml-language-server
 yamllint
 yazi

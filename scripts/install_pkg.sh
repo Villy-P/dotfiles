@@ -1,9 +1,5 @@
 #!/bin/bash
 set -euo pipefail
 
-sudo pacman -S --needed - < ~/dotfiles/packages/pacman.txt
-yay -S --needed --noconfirm $(cat ~/dotfiles/packages/aur.txt | grep -Ev "yay")
-
-cat ~/dotfiles/packages/pipx.txt | while read -r package; do
-    pipx install "${package%% *}"
-done
+sudo pacman -S --needed - < ~/dotfiles/packages/homelab/pacman.txt
+yay -S --needed --noconfirm $(cat ~/dotfiles/packages/homelab/aur.txt | grep -Ev "yay")
